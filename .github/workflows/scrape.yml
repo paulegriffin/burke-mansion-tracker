@@ -1,35 +1,30 @@
-name: Daily Availability Scrape
+name: Daily Burke Mansion scrape
 
 on:
   schedule:
-    - cron: '0 13 * * *'   # 9 AM Eastern (UTC-4 in summer / UTC-5 in winter — adjust as needed)
-  workflow_dispatch:         # Also allows manual trigger from GitHub website
+    - cron: "0 13 * * *"   # 13:00 UTC = 8 AM EST (winter) / 9 AM EDT (summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   scrape:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 60
     steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
-
-      - name: Install dependencies
+          python-version: "3.11"
+      - run: pip install playwright pandas
+      - run: playwright install --with-deps chromium
+      - run: python burke_mansion_tracker.py
+      - name: Commit data
         run: |
-          pip install playwright pandas
-          playwright install chromium
-
-      - name: Run scraper
-        run: python burke_mansion_tracker.py
-
-      - name: Commit and push updated CSV
-        run: |
-          git config user.name "Burke Mansion Bot"
-          git config user.email "bot@burkemansion.local"
-          git add burke_mansion_occupancy_log.csv
-          git diff --cached --quiet || git commit -m "Daily scrape $(date +%Y-%m-%d)"
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add burke_mansion_occupancy_log.csv burke_mansion_prices.csv price_debug.txt
+          git diff --cached --quiet || git commit -m "Daily scrape $(date -u +%F)"
+          git pull --rebase
           git push

@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Burke Mansion Macon — Room Occupancy Tracker
-Runs daily via GitHub Actions. Saves to burke_mansion_occupancy_log.csv
+Runs daily via GitHub Actions. Saves availability to burke_mansion_occupancy_log.csv
+and nightly prices to burke_mansion_prices.csv
 in the repo root, which is then committed and served to the dashboard.
 """
 
@@ -50,6 +51,14 @@ SCRIPT_DIR  = Path(__file__).parent.resolve()
 CSV_LOG     = SCRIPT_DIR / "burke_mansion_occupancy_log.csv"
 TODAY_STR   = date.today().isoformat()
 CSV_HEADERS = ["snapshot_date", "room", "date", "status"]
+
+# --- Price scraping -------------------------------------------------------
+PRICE_LOG      = SCRIPT_DIR / "burke_mansion_prices.csv"
+PRICE_DEBUG    = SCRIPT_DIR / "price_debug.txt"   # overwritten each run; helps verify parsing
+PRICE_HEADERS  = ["snapshot_date", "room", "date", "price"]
+PRICE_MONTHS_AHEAD = 2          # current month + this many months forward
+PRICE_ROOM_TIME_LIMIT = 420     # seconds per room, safety cap
+MAX_CONSECUTIVE_FAILS = 4
 
 DELAY_MIN = 2
 DELAY_MAX = 4
@@ -117,6 +126,136 @@ def correct_past_dates(room_name, date_map, prior_statuses, snapshot_date):
     return corrected
 
 
+
+# ---------------------------------------------------------------------------
+# Price scraping: select a 1-night range in the calendar, read the sidebar
+# ---------------------------------------------------------------------------
+MONEY_RE = re.compile(r"\$\s?([\d,]+(?:\.\d{1,2})?)")
+
+
+def money_set(text: str) -> set[float]:
+    out = set()
+    for m in MONEY_RE.finditer(text):
+        try:
+            out.add(float(m.group(1).replace(",", "")))
+        except ValueError:
+            pass
+    return out
+
+
+def extract_nightly_price(before: str, after: str) -> float | None:
+    """Find the nightly rate in page text that appeared after selecting dates."""
+    # 1) explicit "$250.00 x 1 night" style
+    m = re.search(r"\$\s?([\d,]+(?:\.\d{1,2})?)\s*(?:x|×|/|per)\s*(?:1\s*)?night", after, re.I)
+    if m:
+        return float(m.group(1).replace(",", ""))
+    # 2) "1 night ... $250"
+    m = re.search(r"1\s*night[^$]{0,40}\$\s?([\d,]+(?:\.\d{1,2})?)", after, re.I)
+    if m:
+        return float(m.group(1).replace(",", ""))
+    # 3) first money amount that was not on the page before selecting dates
+    new = [v for v in money_set(after) if v not in money_set(before)]
+    if new:
+        # the lowest new amount is normally the pre-tax nightly subtotal
+        return min(new)
+    return None
+
+
+async def day_button(page, day_str: str):
+    return page.locator(f'td[data-day="{day_str}"] button, td[data-day="{day_str}"]').first
+
+
+async def ensure_day_visible(page, day_str: str) -> bool:
+    for _ in range(PRICE_MONTHS_AHEAD + 2):
+        if await page.locator(f'td[data-day="{day_str}"]:not([data-outside="true"])').count():
+            return True
+        nxt = page.locator('button[aria-label*="next" i], button[name="next-month"], .rdp-button_next').first
+        if not await nxt.count():
+            return False
+        await nxt.click()
+        await page.wait_for_timeout(500)
+    return False
+
+
+async def scrape_prices_for_room(page, room, avail_map, dbg):
+    """avail_map: {date: status} from today's availability scrape."""
+    today = date.today()
+    horizon = today + timedelta(days=31 * (PRICE_MONTHS_AHEAD + 1))
+    targets = []
+    for d, s in sorted(avail_map.items()):
+        dd = date.fromisoformat(d)
+        if s != "Available" or dd < today or dd > horizon:
+            continue
+        # keep only months within window
+        if (dd.year * 12 + dd.month) - (today.year * 12 + today.month) > PRICE_MONTHS_AHEAD:
+            continue
+        nxt = (dd + timedelta(days=1)).isoformat()
+        targets.append((d, nxt))
+
+    await page.goto(room["url"], wait_until="networkidle", timeout=60_000)
+    try:
+        await page.wait_for_selector("[data-day]", timeout=10_000)
+    except Exception:
+        return []
+
+    results, fails, start = [], 0, asyncio.get_event_loop().time()
+    for d, nxt in targets:
+        if asyncio.get_event_loop().time() - start > PRICE_ROOM_TIME_LIMIT or fails >= MAX_CONSECUTIVE_FAILS:
+            dbg.append(f"  stopped early at {d} (fails={fails})")
+            break
+        try:
+            before = await page.inner_text("body")
+            if not await ensure_day_visible(page, d):
+                fails += 1
+                continue
+            await (await day_button(page, d)).click(timeout=4000)
+            await ensure_day_visible(page, nxt)
+            await (await day_button(page, nxt)).click(timeout=4000)
+            await page.wait_for_timeout(1200)
+            after = await page.inner_text("body")
+            price = extract_nightly_price(before, after)
+            base = ROOM_RATES.get(room["name"], 0)
+            if price is None or (base and not (0.4 * base <= price <= 3 * base)):
+                fails += 1
+                dbg.append(f"  {d}: no usable price (got {price})")
+                if len(dbg) < 40:
+                    snippet = re.sub(r"\s+", " ", after)[:600]
+                    dbg.append(f"    page text: {snippet}")
+                continue
+            fails = 0
+            results.append([TODAY_STR, room["name"], d, f"{price:.2f}"])
+            await asyncio.sleep(random.uniform(0.6, 1.2))
+        except Exception as exc:
+            fails += 1
+            dbg.append(f"  {d}: error {exc}")
+    return results
+
+
+async def scrape_all_prices(context, availability_by_room):
+    dbg = [f"Price scrape {TODAY_STR}"]
+    if not PRICE_LOG.exists():
+        with open(PRICE_LOG, "w", newline="", encoding="utf-8") as f:
+            csv.writer(f).writerow(PRICE_HEADERS)
+    for room in ROOMS:
+        name = room["name"]
+        dbg.append(f"{name}:")
+        page = await context.new_page()
+        try:
+            rows = await scrape_prices_for_room(page, room, availability_by_room.get(name, {}), dbg)
+            if rows:
+                with open(PRICE_LOG, "a", newline="", encoding="utf-8") as f:
+                    csv.writer(f).writerows(rows)
+            dbg.append(f"  saved {len(rows)} prices")
+            print(f"  prices {name}: {len(rows)}")
+        except Exception as exc:
+            dbg.append(f"  ROOM ERROR {exc}")
+            print(f"  price error {name}: {exc}")
+        finally:
+            await page.close()
+        await asyncio.sleep(random.uniform(DELAY_MIN, DELAY_MAX))
+    PRICE_DEBUG.write_text("\n".join(dbg), encoding="utf-8")
+
+
 async def main():
     try:
         from playwright.async_api import async_playwright
@@ -127,6 +266,7 @@ async def main():
     print(f"Burke Mansion Tracker — {TODAY_STR}")
     ensure_csv_header()
     prior_statuses = load_prior_statuses(TODAY_STR)
+    availability_by_room: dict[str, dict[str, str]] = {}
 
     async with async_playwright() as pw:
         browser = await pw.chromium.launch(headless=True)
@@ -147,6 +287,7 @@ async def main():
                 html_content = await fetch_page_html(page, room_url)
                 date_map = parse_calendar_html(html_content)
                 date_map = correct_past_dates(room_name, date_map, prior_statuses, TODAY_STR)
+                availability_by_room[room_name] = date_map
                 if not date_map:
                     print(f"  WARNING: No dates found.")
                 else:
@@ -160,6 +301,14 @@ async def main():
 
             if i < len(ROOMS) - 1:
                 await asyncio.sleep(random.uniform(DELAY_MIN, DELAY_MAX))
+
+        # Prices are best-effort: a failure here never affects availability data.
+        try:
+            print("\nScraping prices…")
+            await scrape_all_prices(context, availability_by_room)
+        except Exception as exc:
+            print(f"Price scrape failed (availability data is safe): {exc}")
+            traceback.print_exc()
 
         await browser.close()
 

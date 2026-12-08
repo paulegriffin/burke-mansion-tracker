@@ -65,6 +65,8 @@ tbody td.cell{padding:2px;text-align:center;vertical-align:middle;}
 .dnew{background:var(--red);color:#fff;box-shadow:0 0 0 2px var(--gold);}
 .dpa{background:#EEEAE3;color:#B0A89E;}
 .dpb{background:#F5E8E7;color:#C09090;opacity:.7;}
+.month-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;margin-bottom:1rem;}
+.price-note{font-size:12px;color:var(--muted);margin:-.5rem 0 1rem;}
 .month-section{margin-bottom:2.5rem;}
 .month-header{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;margin-bottom:1rem;color:var(--charcoal);}
 .hist-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:1rem;}
@@ -83,15 +85,17 @@ footer{padding:1.5rem 2.5rem;font-size:12px;color:var(--muted);border-top:1px so
   <div class="status-chip loading" id="statusChip">Loading data…</div>
 </header>
 <nav>
-  <button class="nav-btn active" onclick="showTab('current')">Current &amp; Upcoming</button>
-  <button class="nav-btn" onclick="showTab('mtd')">Month-to-Date</button>
-  <button class="nav-btn" onclick="showTab('history')">All History</button>
+  <button class="nav-btn active" onclick="showTab('current',this)">This Month</button>
+  <button class="nav-btn" onclick="showTab('history',this)">Historical</button>
 </nav>
 <main>
   <div class="loading-msg" id="loadingMsg">Fetching latest availability data…</div>
+
+  <!-- CURRENT TAB -->
   <div class="tab-panel active" id="tab-current">
     <div class="snapshot-bar" id="snapshotBar" style="display:none"></div>
     <div class="changes-bar" id="changesBar"></div>
+    <h2 class="month-title" id="monthTitle"></h2>
     <div class="stats-grid" id="statsGrid"></div>
     <div class="rev-grid" id="revGrid"></div>
     <div class="legend">
@@ -102,43 +106,223 @@ footer{padding:1.5rem 2.5rem;font-size:12px;color:var(--muted);border-top:1px so
     </div>
     <div class="scroll-wrap"><table id="calTable"></table></div>
   </div>
-  <div class="tab-panel" id="tab-mtd">
-    <div id="mtdContent"></div>
-  </div>
+
+  <!-- HISTORY TAB -->
   <div class="tab-panel" id="tab-history">
     <div id="histContent"></div>
   </div>
 </main>
-<footer>Burke Mansion Macon &nbsp;·&nbsp; Tax: 16% &nbsp;·&nbsp; Nightly fee: $8/room &nbsp;·&nbsp; Auto-updated daily via GitHub Actions</footer>
+<footer>Burke Mansion Macon &nbsp;·&nbsp; Tax: 16% &nbsp;·&nbsp; Nightly fee: $8/room &nbsp;·&nbsp; Rates: scraped daily from the website (base rate where unavailable) &nbsp;·&nbsp; Auto-updated daily via GitHub Actions</footer>
+
 <script>
 const CSV_URL='https://raw.githubusercontent.com/paulegriffin/burke-mansion-tracker/main/burke_mansion_occupancy_log.csv';
-const TAX=0.16,FEE=8;
+const PRICE_URL='https://raw.githubusercontent.com/paulegriffin/burke-mansion-tracker/main/burke_mansion_prices.csv';
+const TAX=0.16, FEE=8;
 const RATES={"The Heirloom Suite":215,"Sweet Georgia Suite":275,"The Front Porch Room":250,"Cherry Blossom Carriage House":450,"The Magnolia Manor Suite":250,"The Veranda Suite":250,"Capricorn Suite":250,"The Camellia Room":275};
 const ROOM_ORDER=["Capricorn Suite","Cherry Blossom Carriage House","Sweet Georgia Suite","The Camellia Room","The Front Porch Room","The Heirloom Suite","The Magnolia Manor Suite","The Veranda Suite"];
 const DOWS=['Su','Mo','Tu','We','Th','Fr','Sa'];
-function showTab(name){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+name).classList.add('active');event.target.classList.add('active');}
+let PRICES={}; // key room|date -> [{s:snapshot,p:price}] sorted
+let HAVE_PRICES=false;
+
+function showTab(name,btn){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  btn.classList.add('active');
+}
 const fmt=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const pct=n=>Math.round(n)+'%';
 function parseDate(s){return new Date(s+'T00:00:00');}
-function addMonths(d,n){const r=new Date(d);r.setMonth(r.getMonth()+n);return r;}
 function daysInMonth(y,m){return new Date(y,m,0).getDate();}
-function makeMonthDates(year,month){const days=[];for(let d=1;d<=daysInMonth(year,month);d++)days.push(`${year}-${String(month).padStart(2,'0')}-${String(d).padStart(2,'0')}`);return days;}
-function parseCSV(text){const lines=text.trim().split('\n');const headers=lines[0].split(',').map(h=>h.trim().replace(/^"|"$/g,''));return lines.slice(1).map(line=>{const vals=line.match(/(".*?"|[^,]+)(?=,|$)/g)||[];const row={};headers.forEach((h,i)=>{row[h]=(vals[i]||'').replace(/^"|"$/g,'').trim();});return row;}).filter(r=>r.snapshot_date&&r.room&&r.date&&r.status);}
-function buildLookup(rows){const g={};rows.forEach(r=>{const k=r.room+'|'+r.date;if(!g[k])g[k]=[];g[k].push(r);});return g;}
-function getStatus(grouped,room,dateStr,asOf){const k=room+'|'+dateStr;const entries=(grouped[k]||[]).filter(r=>r.snapshot_date<=asOf);if(!entries.length)return null;if(dateStr<asOf){const prior=entries.filter(r=>r.snapshot_date<=dateStr);return prior.length?prior[prior.length-1].status:'Available';}return entries[entries.length-1].status;}
-function calcRev(rooms,dates,statusFn){let base=0,fees=0,nights=0;rooms.forEach(r=>{const rate=RATES[r]||0;dates.forEach(d=>{if(statusFn(r,d)==='Booked'){base+=rate;fees+=FEE;nights++;}});});const sub=base+fees,tax=sub*TAX;return{nights,base,fees,tax,total:sub+tax};}
-function buildCalTable(rooms,allDates,monthSep,latest,statusFn,newBookings){let th='<thead><tr><th class="rc">Room</th>';allDates.forEach(d=>{const num=parseInt(d.split('-')[2]),dow=DOWS[parseDate(d).getDay()];const wk=[0,6].includes(parseDate(d).getDay())?' wk':'';const td=d===latest?' td':'',ms=d===monthSep?' ms':'';th+=`<th class="dc${wk}${td}${ms}"><span class="dn">${num}</span><span class="dd">${dow}</span></th>`;});th+='</tr></thead>';let tb='<tbody>';rooms.forEach(room=>{tb+=`<tr><td class="rn">${room}<br><span class="rate">$${RATES[room]||0}/night</span></td>`;allDates.forEach(d=>{const s=statusFn(room,d),past=d<latest,isNew=newBookings&&newBookings.has(room+'|'+d);const ms=d===monthSep?' style="border-left:2px solid var(--border)"':'';let dot='';if(!s)dot='<span class="dot"></span>';else if(past)dot=s==='Booked'?'<span class="dot dpb">✕</span>':'<span class="dot dpa">·</span>';else if(isNew)dot='<span class="dot dnew" title="New booking">✕</span>';else dot=s==='Booked'?'<span class="dot db">✕</span>':'<span class="dot da">✓</span>';tb+=`<td class="cell"${ms}>${dot}</td>`;});tb+='</tr>';});return th+tb+'</tbody>';}
-function renderCurrent(rows,grouped,rooms,snapshots,latest,prev){const latestDate=parseDate(latest);const cy=latestDate.getFullYear(),cm=latestDate.getMonth()+1;const nd=addMonths(latestDate,1);const dates1=makeMonthDates(cy,cm),dates2=makeMonthDates(nd.getFullYear(),nd.getMonth()+1);const allDates=[...dates1,...dates2],monthSep=dates2[0];const sf=(room,d)=>getStatus(grouped,room,d,latest);const newBookings=new Set();if(prev){rooms.forEach(room=>allDates.forEach(d=>{if(d>=latest&&sf(room,d)==='Booked'&&getStatus(grouped,room,d,prev)!=='Booked')newBookings.add(room+'|'+d);}));}
-document.getElementById('snapshotBar').style.display='flex';document.getElementById('snapshotBar').innerHTML=`<span><strong>Last scraped: ${latest}</strong> &nbsp;·&nbsp; ${rooms.length} rooms &nbsp;·&nbsp; ${snapshots.length} daily snapshots on file</span><span style="font-size:12px;color:var(--muted)">Auto-updates daily at 9 AM ET</span>`;
-if(newBookings.size>0){const items=[...newBookings].map(k=>{const[r,d]=k.split('|');return`<li>${r} — ${d}</li>`;}).join('');document.getElementById('changesBar').style.display='block';document.getElementById('changesBar').innerHTML=`<strong>${newBookings.size} new booking${newBookings.size>1?'s':''} since ${prev}:</strong><ul>${items}</ul>`;}
-let tot=0,bk=0,fa=0,fb=0;rooms.forEach(r=>allDates.forEach(d=>{const s=sf(r,d);if(!s)return;tot++;if(s==='Booked')bk++;if(d>=latest){s==='Available'?fa++:fb++;}}));const oc=pct(100*bk/tot),ft=fa+fb,fo=ft?pct(100*fb/ft):'0%';
-document.getElementById('statsGrid').innerHTML=`<div class="stat-card"><div class="stat-label">Booked room-nights</div><div class="stat-val">${bk}</div></div><div class="stat-card"><div class="stat-label">Overall occupancy</div><div class="stat-val">${oc}</div></div><div class="stat-card"><div class="stat-label">Available from today</div><div class="stat-val">${fa}</div></div><div class="stat-card"><div class="stat-label">Future occupancy</div><div class="stat-val">${fo}</div></div>`;
-const m1l=latestDate.toLocaleString('default',{month:'long',year:'numeric'}),m2l=nd.toLocaleString('default',{month:'long',year:'numeric'});const m1=calcRev(rooms,dates1,sf),m2=calcRev(rooms,dates2,sf),both=calcRev(rooms,allDates,sf);
-document.getElementById('revGrid').innerHTML=[{l:m1l,r:m1},{l:m2l,r:m2}].map(x=>`<div class="rev-card"><div class="rev-month">${x.l}</div><div class="rev-row"><span>Booked nights</span><span>${x.r.nights}</span></div><div class="rev-row"><span>Room revenue</span><span>${fmt(x.r.base)}</span></div><div class="rev-row"><span>Fees ($8/night)</span><span>${fmt(x.r.fees)}</span></div><div class="rev-row"><span>Tax (16%)</span><span>${fmt(x.r.tax)}</span></div><hr class="rev-div"><div class="rev-total"><span>Est. total</span><span>${fmt(x.r.total)}</span></div></div>`).join('')+`<div class="rev-card combined"><div><div class="rev-month" style="margin-bottom:4px">Combined: ${m1l} + ${m2l}</div><div style="font-size:13px;color:var(--muted)">${both.nights} nights · ${fmt(both.base)} rooms + ${fmt(both.fees)} fees + ${fmt(both.tax)} tax</div></div><div class="rev-big">${fmt(both.total)}</div></div>`;
-document.getElementById('calTable').innerHTML=buildCalTable(rooms,allDates,monthSep,latest,sf,newBookings);}
-function renderMTD(rows,grouped,rooms,latest){const d=parseDate(latest);const y=d.getFullYear(),m=d.getMonth()+1;const monthDates=makeMonthDates(y,m).filter(dt=>dt<=latest);const monthLabel=d.toLocaleString('default',{month:'long',year:'numeric'});const sf=(room,dt)=>getStatus(grouped,room,dt,latest);let html=`<h2 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:500;margin-bottom:1.5rem">${monthLabel} — Month to Date</h2><div class="rev-grid">`;rooms.forEach(room=>{const rate=RATES[room]||0;let bk=0,av=0;monthDates.forEach(dt=>{const s=sf(room,dt);if(s==='Booked')bk++;else if(s==='Available')av++;});const base=bk*rate,fees=bk*FEE,sub=base+fees,tax=sub*TAX,total=sub+tax;const occ=monthDates.length?pct(100*bk/monthDates.length):'—';html+=`<div class="rev-card"><div class="rev-month">${room}</div><div class="rev-row"><span>Booked</span><span>${bk} nights</span></div><div class="rev-row"><span>Available</span><span>${av} nights</span></div><div class="rev-row"><span>Occupancy</span><span>${occ}</span></div><div class="rev-row"><span>Room revenue</span><span>${fmt(base)}</span></div><div class="rev-row"><span>Fees</span><span>${fmt(fees)}</span></div><div class="rev-row"><span>Tax</span><span>${fmt(tax)}</span></div><hr class="rev-div"><div class="rev-total"><span>Est. total</span><span>${fmt(total)}</span></div></div>`;});const totals=calcRev(rooms,monthDates,sf);const totOcc=monthDates.length*rooms.length?pct(100*totals.nights/(monthDates.length*rooms.length)):'—';html+=`<div class="rev-card combined"><div><div class="rev-month" style="margin-bottom:4px">All Rooms — ${monthLabel} MTD</div><div style="font-size:13px;color:var(--muted)">${totals.nights} booked nights · ${totOcc} occupancy · ${fmt(totals.base)} rooms + ${fmt(totals.fees)} fees + ${fmt(totals.tax)} tax</div></div><div class="rev-big">${fmt(totals.total)}</div></div></div>`;document.getElementById('mtdContent').innerHTML=html;}
-function renderHistory(rows,grouped,rooms){const allDates=[...new Set(rows.map(r=>r.date))].sort();const latest=[...new Set(rows.map(r=>r.snapshot_date))].sort().pop();const byMonth={};allDates.forEach(d=>{const ym=d.slice(0,7);if(!byMonth[ym])byMonth[ym]=[];byMonth[ym].push(d);});let html='';Object.keys(byMonth).sort().reverse().forEach(ym=>{const[y,m]=ym.split('-').map(Number);const label=new Date(y,m-1,1).toLocaleString('default',{month:'long',year:'numeric'});const dates=byMonth[ym];const sf=(room,d)=>getStatus(grouped,room,d,latest);const rev=calcRev(rooms,dates,sf);let bk=0,tot=0;rooms.forEach(r=>dates.forEach(d=>{const s=sf(r,d);if(s)tot++;if(s==='Booked')bk++;}));const occ=tot?pct(100*bk/tot):'—';html+=`<div class="month-section"><div class="month-header">${label}</div><div class="hist-stats"><div class="hist-stat"><div class="sl">Booked nights</div><div class="sv">${rev.nights}</div></div><div class="hist-stat"><div class="sl">Occupancy</div><div class="sv">${occ}</div></div><div class="hist-stat"><div class="sl">Room revenue</div><div class="sv">${fmt(rev.base)}</div></div><div class="hist-stat"><div class="sl">Fees</div><div class="sv">${fmt(rev.fees)}</div></div><div class="hist-stat"><div class="sl">Tax</div><div class="sv">${fmt(rev.tax)}</div></div><div class="hist-stat"><div class="sl">Est. total</div><div class="sv">${fmt(rev.total)}</div></div></div><div class="scroll-wrap"><table>${buildCalTable(rooms,dates,null,latest,sf,null)}</table></div></div>`;});document.getElementById('histContent').innerHTML=html||'<p style="color:var(--muted);padding:2rem">No historical data yet.</p>';}
-fetch(CSV_URL+'?t='+Date.now()).then(r=>{if(!r.ok)throw new Error('CSV not found — scraper may not have run yet.');return r.text();}).then(text=>{const rows=parseCSV(text);if(!rows.length){document.getElementById('loadingMsg').textContent='No data yet — check back after the first scheduled scrape.';return;}document.getElementById('loadingMsg').style.display='none';const grouped=buildLookup(rows);const snapshots=[...new Set(rows.map(r=>r.snapshot_date))].sort();const latest=snapshots[snapshots.length-1];const prev=snapshots.length>=2?snapshots[snapshots.length-2]:null;const rooms=ROOM_ORDER.filter(r=>rows.some(row=>row.room===r));renderCurrent(rows,grouped,rooms,snapshots,latest,prev);renderMTD(rows,grouped,rooms,latest);renderHistory(rows,grouped,rooms);const chip=document.getElementById('statusChip');chip.textContent='Live — updated '+latest;chip.classList.remove('loading');chip.classList.add('ok');}).catch(err=>{document.getElementById('loadingMsg').textContent='Could not load data: '+err.message;document.getElementById('statusChip').textContent='Error';});
+function makeMonthDates(y,m){const a=[];for(let d=1;d<=daysInMonth(y,m);d++)a.push(`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`);return a;}
+
+function parseCSV(text){
+  const lines=text.trim().split('\n');
+  const headers=lines[0].split(',').map(h=>h.trim().replace(/^"|"$/g,''));
+  return lines.slice(1).map(line=>{
+    const vals=line.match(/(".*?"|[^,]+)(?=,|$)/g)||[];
+    const row={};
+    headers.forEach((h,i)=>{row[h]=(vals[i]||'').replace(/^"|"$/g,'').trim();});
+    return row;
+  });
+}
+function buildLookup(rows){const g={};rows.forEach(r=>{const k=r.room+'|'+r.date;(g[k]=g[k]||[]).push(r);});return g;}
+function getStatus(g,room,d,asOf){
+  const e=(g[room+'|'+d]||[]).filter(r=>r.snapshot_date<=asOf);
+  if(!e.length)return null;
+  if(d<asOf){const p=e.filter(r=>r.snapshot_date<=d);return p.length?p[p.length-1].status:'Available';}
+  return e[e.length-1].status;
+}
+function loadPrices(rows){
+  rows.filter(r=>r.snapshot_date&&r.room&&r.date&&r.price).forEach(r=>{
+    const k=r.room+'|'+r.date;(PRICES[k]=PRICES[k]||[]).push({s:r.snapshot_date,p:parseFloat(r.price)});
+    HAVE_PRICES=true;
+  });
+  Object.values(PRICES).forEach(a=>a.sort((x,y)=>x.s<y.s?-1:1));
+}
+// scraped nightly price for this stay date as known on asOf; else base rate
+function priceFor(room,d,asOf){
+  const a=PRICES[room+'|'+d];
+  if(a){
+    // for past stays use the last price seen on/before the stay date; else latest as of today
+    const lim=d<asOf?d:asOf;
+    const f=a.filter(x=>x.s<=lim);
+    if(f.length)return{p:f[f.length-1].p,scraped:true};
+    if(d<asOf)return{p:a[0].p,scraped:true}; // earliest known if tracking began late
+  }
+  return{p:RATES[room]||0,scraped:false};
+}
+function calcRev(rooms,dates,sf,asOf){
+  let base=0,fees=0,nights=0,scr=0;
+  rooms.forEach(r=>dates.forEach(d=>{
+    if(sf(r,d)==='Booked'){const x=priceFor(r,d,asOf);base+=x.p;fees+=FEE;nights++;if(x.scraped)scr++;}
+  }));
+  const sub=base+fees,tax=sub*TAX;
+  return{nights,base,fees,tax,total:sub+tax,scr};
+}
+function avgRate(room,dates,asOf){
+  let s=0,n=0;dates.forEach(d=>{const x=priceFor(room,d,asOf);if(x.scraped){s+=x.p;n++;}});
+  return n?s/n:null;
+}
+function buildCalTable(rooms,allDates,latest,sf,newBookings){
+  let th='<thead><tr><th class="rc">Room</th>';
+  allDates.forEach(d=>{
+    const dt=parseDate(d),num=dt.getDate(),dow=DOWS[dt.getDay()];
+    const wk=[0,6].includes(dt.getDay())?' wk':'',td=d===latest?' td':'';
+    th+=`<th class="dc${wk}${td}"><span class="dn">${num}</span><span class="dd">${dow}</span></th>`;
+  });
+  th+='</tr></thead><tbody>';
+  let tb='';
+  rooms.forEach(room=>{
+    const av=avgRate(room,allDates.filter(d=>d>=latest),latest);
+    const rateTxt=av?`avg $${Math.round(av)}/night`:`$${RATES[room]||0}/night`;
+    tb+=`<tr><td class="rn">${room}<br><span class="rate">${rateTxt}</span></td>`;
+    allDates.forEach(d=>{
+      const s=sf(room,d),past=d<latest,isNew=newBookings&&newBookings.has(room+'|'+d);
+      const pr=priceFor(room,d,latest);const tip=` title="${room} · ${d} · $${Math.round(pr.p)}${pr.scraped?'':' (base rate)'}"`;
+      let dot='';
+      if(!s)dot='<span class="dot"></span>';
+      else if(past)dot=s==='Booked'?`<span class="dot dpb"${tip}>✕</span>`:'<span class="dot dpa">·</span>';
+      else if(isNew)dot=`<span class="dot dnew"${tip}>✕</span>`;
+      else dot=s==='Booked'?`<span class="dot db"${tip}>✕</span>`:`<span class="dot da"${tip}>✓</span>`;
+      tb+=`<td class="cell">${dot}</td>`;
+    });
+    tb+='</tr>';
+  });
+  return th+tb+'</tbody>';
+}
+function revCard(title,r,extra){
+  return `<div class="rev-card"><div class="rev-month">${title}</div>
+    <div class="rev-row"><span>Booked nights</span><span>${r.nights}</span></div>
+    <div class="rev-row"><span>Room revenue</span><span>${fmt(r.base)}</span></div>
+    <div class="rev-row"><span>Fees ($8/night)</span><span>${fmt(r.fees)}</span></div>
+    <div class="rev-row"><span>Tax (16%)</span><span>${fmt(r.tax)}</span></div>
+    <hr class="rev-div"><div class="rev-total"><span>Est. total</span><span>${fmt(r.total)}</span></div>${extra||''}</div>`;
+}
+function priceNote(r){
+  if(!r.nights)return '';
+  if(!HAVE_PRICES)return '<div class="price-note" style="margin:8px 0 0">Using base rates (no scraped prices yet)</div>';
+  return `<div class="price-note" style="margin:8px 0 0">${r.scr} of ${r.nights} nights priced from website</div>`;
+}
+
+function renderCurrent(rows,g,rooms,snapshots,latest,prev){
+  const ld=parseDate(latest),y=ld.getFullYear(),m=ld.getMonth()+1;
+  const dates=makeMonthDates(y,m);
+  const label=ld.toLocaleString('default',{month:'long',year:'numeric'});
+  const sf=(room,d)=>getStatus(g,room,d,latest);
+  document.getElementById('monthTitle').textContent=label;
+
+  const nb=new Set();
+  if(prev)rooms.forEach(room=>dates.forEach(d=>{
+    if(d>=latest&&sf(room,d)==='Booked'&&getStatus(g,room,d,prev)!=='Booked')nb.add(room+'|'+d);
+  }));
+  const bar=document.getElementById('snapshotBar');
+  bar.style.display='flex';
+  bar.innerHTML=`<span><strong>Last scraped: ${latest}</strong> &nbsp;·&nbsp; ${rooms.length} rooms &nbsp;·&nbsp; ${snapshots.length} daily snapshots</span><span style="font-size:12px">Auto-updates daily</span>`;
+  if(nb.size){
+    const items=[...nb].map(k=>{const[r,d]=k.split('|');const p=priceFor(r,d,latest);return`<li>${r} — ${d} (~$${Math.round(p.p)}/night)</li>`;}).join('');
+    const c=document.getElementById('changesBar');c.style.display='block';
+    c.innerHTML=`<strong>${nb.size} new booking${nb.size>1?'s':''} in ${label} since ${prev}:</strong><ul>${items}</ul>`;
+  }
+
+  const past=dates.filter(d=>d<latest),fut=dates.filter(d=>d>=latest);
+  let bk=0,tot=0,fa=0,fb=0;
+  rooms.forEach(r=>dates.forEach(d=>{const s=sf(r,d);if(!s)return;tot++;if(s==='Booked')bk++;if(d>=latest){s==='Available'?fa++:fb++;}}));
+  let pbk=0,ptot=0;
+  rooms.forEach(r=>past.forEach(d=>{const s=sf(r,d);if(!s)return;ptot++;if(s==='Booked')pbk++;}));
+  const ft=fa+fb;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-label">Booked room-nights</div><div class="stat-val">${bk}</div></div>
+    <div class="stat-card"><div class="stat-label">Month occupancy</div><div class="stat-val">${tot?pct(100*bk/tot):'—'}</div></div>
+    <div class="stat-card"><div class="stat-label">Month-to-date occupancy</div><div class="stat-val">${ptot?pct(100*pbk/ptot):'—'}</div></div>
+    <div class="stat-card"><div class="stat-label">Still available</div><div class="stat-val">${fa}</div></div>
+    <div class="stat-card"><div class="stat-label">Rest-of-month occupancy</div><div class="stat-val">${ft?pct(100*fb/ft):'—'}</div></div>`;
+
+  const mtd=calcRev(rooms,past,sf,latest),rest=calcRev(rooms,fut,sf,latest),all=calcRev(rooms,dates,sf,latest);
+  document.getElementById('revGrid').innerHTML=
+    revCard('Month to date (through yesterday)',mtd,priceNote(mtd))+
+    revCard('Booked for rest of month',rest,priceNote(rest))+
+    `<div class="rev-card combined"><div><div class="rev-month" style="margin-bottom:4px">${label} — full month estimate</div>
+      <div style="font-size:13px;color:var(--muted)">${all.nights} nights · ${fmt(all.base)} rooms + ${fmt(all.fees)} fees + ${fmt(all.tax)} tax</div></div>
+      <div class="rev-big">${fmt(all.total)}</div></div>`;
+
+  document.getElementById('calTable').innerHTML=buildCalTable(rooms,dates,latest,sf,nb);
+}
+
+function renderHistory(rows,g,rooms,latest){
+  const allDates=[...new Set(rows.map(r=>r.date))].sort();
+  const byMonth={};
+  allDates.forEach(d=>{(byMonth[d.slice(0,7)]=byMonth[d.slice(0,7)]||[]).push(d);});
+  const sf=(room,d)=>getStatus(g,room,d,latest);
+  const months=Object.keys(byMonth).sort().reverse();
+
+  let summary='<div class="month-header">Monthly summary</div><div class="scroll-wrap" style="margin-bottom:2.5rem"><table style="min-width:640px"><thead><tr>'+
+    ['Month','Booked nights','Occupancy','Room revenue','Fees','Tax','Est. total'].map((h,i)=>`<th class="rc" style="position:static;${i?'text-align:right;':''}min-width:0">${h}</th>`).join('')+'</tr></thead><tbody>';
+  let sections='';
+  months.forEach(ym=>{
+    const[y,m]=ym.split('-').map(Number);
+    const label=new Date(y,m-1,1).toLocaleString('default',{month:'long',year:'numeric'});
+    const dates=byMonth[ym];
+    const rev=calcRev(rooms,dates,sf,latest);
+    let bk=0,tot=0;
+    rooms.forEach(r=>dates.forEach(d=>{const s=sf(r,d);if(s)tot++;if(s==='Booked')bk++;}));
+    const occ=tot?pct(100*bk/tot):'—';
+    const td='style="padding:8px 14px;text-align:right;font-size:13px"';
+    summary+=`<tr><td style="padding:8px 14px;font-size:13px;font-weight:500">${label}</td><td ${td}>${rev.nights}</td><td ${td}>${occ}</td><td ${td}>${fmt(rev.base)}</td><td ${td}>${fmt(rev.fees)}</td><td ${td}>${fmt(rev.tax)}</td><td ${td}><strong>${fmt(rev.total)}</strong></td></tr>`;
+    sections+=`<div class="month-section"><div class="month-header">${label}</div>
+      <div class="hist-stats">
+        <div class="hist-stat"><div class="sl">Booked nights</div><div class="sv">${rev.nights}</div></div>
+        <div class="hist-stat"><div class="sl">Occupancy</div><div class="sv">${occ}</div></div>
+        <div class="hist-stat"><div class="sl">Room revenue</div><div class="sv">${fmt(rev.base)}</div></div>
+        <div class="hist-stat"><div class="sl">Fees</div><div class="sv">${fmt(rev.fees)}</div></div>
+        <div class="hist-stat"><div class="sl">Tax</div><div class="sv">${fmt(rev.tax)}</div></div>
+        <div class="hist-stat"><div class="sl">Est. total</div><div class="sv">${fmt(rev.total)}</div></div>
+      </div>${priceNote(rev)}
+      <div class="scroll-wrap" style="margin-top:8px"><table>${buildCalTable(rooms,dates,latest,sf,null)}</table></div></div>`;
+  });
+  summary+='</tbody></table></div>';
+  document.getElementById('histContent').innerHTML=months.length?summary+sections:'<p style="color:var(--muted);padding:2rem">No historical data yet.</p>';
+}
+
+const fetchText=u=>fetch(u+'?t='+Date.now()).then(r=>{if(!r.ok)throw new Error('not found');return r.text();});
+Promise.all([fetchText(CSV_URL),fetchText(PRICE_URL).catch(()=>'')]).then(([text,ptext])=>{
+  const rows=parseCSV(text).filter(r=>r.snapshot_date&&r.room&&r.date&&r.status);
+  if(!rows.length){document.getElementById('loadingMsg').textContent='No data yet — check back after the first scheduled scrape.';return;}
+  if(ptext.trim())loadPrices(parseCSV(ptext));
+  document.getElementById('loadingMsg').style.display='none';
+  const g=buildLookup(rows);
+  const snapshots=[...new Set(rows.map(r=>r.snapshot_date))].sort();
+  const latest=snapshots[snapshots.length-1];
+  const prev=snapshots.length>=2?snapshots[snapshots.length-2]:null;
+  const rooms=ROOM_ORDER.filter(r=>rows.some(x=>x.room===r));
+  renderCurrent(rows,g,rooms,snapshots,latest,prev);
+  renderHistory(rows,g,rooms,latest);
+  const chip=document.getElementById('statusChip');
+  chip.textContent='Live — updated '+latest;chip.classList.remove('loading');chip.classList.add('ok');
+}).catch(err=>{
+  document.getElementById('loadingMsg').textContent='Could not load data: '+err.message;
+  document.getElementById('statusChip').textContent='Error';
+});
 </script>
 </body>
 </html>
