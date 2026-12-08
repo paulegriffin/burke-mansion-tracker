@@ -28,3 +28,11 @@ jobs:
           git diff --cached --quiet || git commit -m "Daily scrape $(date -u +%F)"
           git pull --rebase
           git push
+      - name: Health check (a failure here triggers a GitHub alert email)
+        run: |
+          TODAY=$(date -u +%F)
+          AVAIL=$(grep -c "^$TODAY," burke_mansion_occupancy_log.csv || true)
+          PRICES=$(grep -c "^$TODAY," burke_mansion_prices.csv || true)
+          echo "Availability rows today: $AVAIL | Price rows today: $PRICES"
+          if [ "$AVAIL" -lt 100 ]; then echo "::error::Availability scrape produced too few rows ($AVAIL)"; exit 1; fi
+          if [ "$PRICES" -lt 10 ]; then echo "::error::Price scrape produced too few rows ($PRICES) - see price_debug.txt"; exit 1; fi

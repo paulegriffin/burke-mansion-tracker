@@ -318,7 +318,10 @@ Promise.all([fetchText(CSV_URL),fetchText(PRICE_URL).catch(()=>'')]).then(([text
   renderCurrent(rows,g,rooms,snapshots,latest,prev);
   renderHistory(rows,g,rooms,latest);
   const chip=document.getElementById('statusChip');
-  chip.textContent='Live — updated '+latest;chip.classList.remove('loading');chip.classList.add('ok');
+  const age=(Date.now()-parseDate(latest).getTime())/864e5;
+  if(age>2.5){chip.textContent='STALE — last update '+latest;chip.style.color='#ff8a80';chip.style.borderColor='#ff8a80';
+    const w=document.getElementById('snapshotBar');w.style.background='#F5E0DE';w.insertAdjacentHTML('afterbegin','<strong style="color:#A63228">⚠ Data is out of date — the daily scrape may be failing.</strong>');}
+  else{chip.textContent='Live — updated '+latest;chip.classList.remove('loading');chip.classList.add('ok');}
 }).catch(err=>{
   document.getElementById('loadingMsg').textContent='Could not load data: '+err.message;
   document.getElementById('statusChip').textContent='Error';
