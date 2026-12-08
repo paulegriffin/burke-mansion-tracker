@@ -1,687 +1,78 @@
 Price scrape 2026-12-08
 The Heirloom Suite:
   targets: 48 available dates in window
-  calendar cells found: 112
+  calendar cells found: 112; visible range: ('2026-12-01', '2027-01-31')
   first target cell HTML: <td class="relative w-full h-full p-0 text-center [&amp;:first-child[data-selected=true]_button]:rounded-l-full [&amp;:last-child[data-selected=true]_button]:rounded-r-full group/day aspect-square select-none rdp-day rdp-selected rounded-l-full bg-primary/10 rdp-range_start" role="gridcell" aria-sel
   after-click text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-speed Wi-Fi Charging station for your devices Bottled water and made-to-order gourmet breakfast Premium bath products and plush, luxurious linens Flat-screen TV, blackout drapes, iron and ironing board A Keurig coffee station awaits just steps away in the upstairs study. And in the evening, you're i
   2026-12-25: no usable price (got None)
     page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
-  2027-01-10: no usable price (got None)
+  2027-01-08: no usable price (got None)
     page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
-  saved 46 prices
+  2027-01-15: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
+  2027-01-28: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
+  saved 44 prices
 The Veranda Suite:
   targets: 47 available dates in window
-  calendar cells found: 119
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-13: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-23: day cell not visible/navigable (skipped)
-  2026-12-24: day cell not visible/navigable (skipped)
-  2026-12-25: day cell not visible/navigable (skipped)
-  2026-12-26: day cell not visible/navigable (skipped)
-  2026-12-27: day cell not visible/navigable (skipped)
-  2026-12-28: day cell not visible/navigable (skipped)
-  2026-12-29: day cell not visible/navigable (skipped)
-  2026-12-30: day cell not visible/navigable (skipped)
-  2026-12-31: day cell not visible/navigable (skipped)
-  2027-01-01: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/1/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Friday, January 1st, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>1</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-05 (fails=4)
-  saved 0 prices
+  2026-12-19: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
+  2027-01-01: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
+  saved 45 prices
 Sweet Georgia Suite:
   targets: 49 available dates in window
-  calendar cells found: 119
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-13: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-18: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-23: day cell not visible/navigable (skipped)
-  2026-12-24: day cell not visible/navigable (skipped)
-  2026-12-25: day cell not visible/navigable (skipped)
-  2026-12-26: day cell not visible/navigable (skipped)
-  2026-12-27: day cell not visible/navigable (skipped)
-  2026-12-28: day cell not visible/navigable (skipped)
-  2026-12-29: day cell not visible/navigable (skipped)
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-05: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-05\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/5/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Tuesday, January 5th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark…>5</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-06 (fails=4)
-  saved 0 prices
+  2026-12-09: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
+  2026-12-18: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
+  2027-01-05: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
+  2027-01-14: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
+  2027-01-20: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
+  2027-01-29: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
+  2027-01-31: no usable price (got None)
+  saved 42 prices
 The Front Porch Room:
   targets: 50 available dates in window
-  calendar cells found: 119
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-23: day cell not visible/navigable (skipped)
-  2026-12-24: day cell not visible/navigable (skipped)
-  2026-12-25: day cell not visible/navigable (skipped)
-  2026-12-26: day cell not visible/navigable (skipped)
-  2026-12-27: day cell not visible/navigable (skipped)
-  2026-12-28: day cell not visible/navigable (skipped)
-  2026-12-29: day cell not visible/navigable (skipped)
-  2026-12-30: day cell not visible/navigable (skipped)
-  2026-12-31: day cell not visible/navigable (skipped)
-  2027-01-01: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/1/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Friday, January 1st, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>1</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-05 (fails=4)
-  saved 0 prices
+  2027-01-15: no usable price (got None)
+  2027-01-19: no usable price (got None)
+  saved 48 prices
 Cherry Blossom Carriage House:
   targets: 43 available dates in window
-  calendar cells found: 119
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-13: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-31: day cell not visible/navigable (skipped)
-  2027-01-01: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/1/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Friday, January 1st, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>1</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-05 (fails=4)
-  saved 0 prices
+  2026-12-10: no usable price (got None)
+  2026-12-15: no usable price (got None)
+  2027-01-19: no usable price (got None)
+  saved 40 prices
 Capricorn Suite:
   targets: 49 available dates in window
-  calendar cells found: 119
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-13: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-23: day cell not visible/navigable (skipped)
-  2026-12-24: day cell not visible/navigable (skipped)
-  2026-12-25: day cell not visible/navigable (skipped)
-  2026-12-26: day cell not visible/navigable (skipped)
-  2026-12-27: day cell not visible/navigable (skipped)
-  2026-12-28: day cell not visible/navigable (skipped)
-  2026-12-29: day cell not visible/navigable (skipped)
-  2026-12-30: day cell not visible/navigable (skipped)
-  2027-01-01: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/1/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Friday, January 1st, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>1</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-05 (fails=4)
-  saved 0 prices
+  2027-01-28: no usable price (got None)
+  saved 48 prices
 The Camellia Room:
   targets: 51 available dates in window
-  calendar cells found: 119
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-13: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-23: day cell not visible/navigable (skipped)
-  2026-12-24: day cell not visible/navigable (skipped)
-  2026-12-25: day cell not visible/navigable (skipped)
-  2026-12-26: day cell not visible/navigable (skipped)
-  2026-12-27: day cell not visible/navigable (skipped)
-  2026-12-28: day cell not visible/navigable (skipped)
-  2026-12-29: day cell not visible/navigable (skipped)
-  2026-12-30: day cell not visible/navigable (skipped)
-  2026-12-31: day cell not visible/navigable (skipped)
-  2027-01-01: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/1/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Friday, January 1st, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>1</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-05 (fails=4)
-  saved 0 prices
+  2026-12-24: no usable price (got None)
+  2027-01-09: no usable price (got None)
+  2027-01-22: no usable price (got None)
+  saved 48 prices
 The Magnolia Manor Suite:
-  targets: 51 available dates in window
-  calendar cells found: 119
+  targets: 50 available dates in window
+  calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-09: cell not in calendar
-  2026-12-09: day cell not visible/navigable (skipped)
-  2026-12-10: day cell not visible/navigable (skipped)
-  2026-12-13: day cell not visible/navigable (skipped)
-  2026-12-14: day cell not visible/navigable (skipped)
-  2026-12-15: day cell not visible/navigable (skipped)
-  2026-12-16: day cell not visible/navigable (skipped)
-  2026-12-17: day cell not visible/navigable (skipped)
-  2026-12-18: day cell not visible/navigable (skipped)
-  2026-12-19: day cell not visible/navigable (skipped)
-  2026-12-20: day cell not visible/navigable (skipped)
-  2026-12-21: day cell not visible/navigable (skipped)
-  2026-12-22: day cell not visible/navigable (skipped)
-  2026-12-23: day cell not visible/navigable (skipped)
-  2026-12-24: day cell not visible/navigable (skipped)
-  2026-12-25: day cell not visible/navigable (skipped)
-  2026-12-26: day cell not visible/navigable (skipped)
-  2026-12-27: day cell not visible/navigable (skipped)
-  2026-12-28: day cell not visible/navigable (skipped)
-  2026-12-29: day cell not visible/navigable (skipped)
-  2026-12-30: day cell not visible/navigable (skipped)
-  2026-12-31: day cell not visible/navigable (skipped)
-  2027-01-01: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/1/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Friday, January 1st, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>1</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-02: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-02\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/2/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Saturday, January 2nd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dar…>2</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-03: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-03\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/3/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Sunday, January 3rd, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>3</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  2027-01-04: error Locator.click: Timeout 4000ms exceeded.
-Call log:
-  - waiting for locator("td[data-day=\"2027-01-04\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
-    - locator resolved to <button type="button" tabindex="-1" data-size="icon" data-slot="button" data-day="1/4/2027" data-variant="ghost" data-range-end="false" data-range-start="false" data-range-middle="false" aria-label="Monday, January 4th, 2027" class="shrink-0 items-center justify-center text-sm whitespace-nowrap outline-none focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:…>4</button>
-  - attempting click action
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-    - waiting 20ms
-    2 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 100ms
-    8 × waiting for element to be visible, enabled and stable
-      - element is not visible
-    - retrying click action
-      - waiting 500ms
-
-  stopped early at 2027-01-05 (fails=4)
-  saved 0 prices
+  2027-01-19: no usable price (got None)
+  2027-01-25: no usable price (got None)
+  saved 48 prices
