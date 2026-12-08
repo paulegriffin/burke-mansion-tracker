@@ -145,6 +145,12 @@ def money_set(text: str) -> set[float]:
 
 def extract_nightly_price(before: str, after: str) -> float | None:
     """Find the nightly rate in page text that appeared after selecting dates."""
+    # 0) the booking sidebar: "Best Available Rate  $215 / NIGHT"
+    i = after.find("Best Available Rate")
+    if i >= 0:
+        m = MONEY_RE.search(after[i:i + 200])
+        if m:
+            return float(m.group(1).replace(",", ""))
     # 1) explicit "$250.00 x 1 night" style
     m = re.search(r"\$\s?([\d,]+(?:\.\d{1,2})?)\s*(?:x|×|/|per)\s*(?:1\s*)?night", after, re.I)
     if m:
@@ -195,7 +201,7 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
     dbg.append(f"  targets: {len(targets)} available dates in window")
     await fetch_page_html(page, room["url"])   # same loader the availability scrape uses
     try:
-        await page.wait_for_selector("td[data-day]", timeout=25_000)
+        await page.wait_for_selector("td[data-day]", state="attached", timeout=25_000)
     except Exception:
         body = re.sub(r"\s+", " ", await page.inner_text("body"))[:500]
         dbg.append(f"  calendar td[data-day] not found. url={page.url} frames={len(page.frames)} text: {body}")
