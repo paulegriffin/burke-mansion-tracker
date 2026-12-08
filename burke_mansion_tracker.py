@@ -167,13 +167,18 @@ def extract_nightly_price(before: str, after: str) -> float | None:
     return None
 
 
+def cell_sel(day_str: str) -> str:
+    # only the real, visible cell (the calendar also holds hidden "outside month" duplicates)
+    return f'td[data-day="{day_str}"]:not([data-hidden="true"]):not([data-outside="true"])'
+
+
 async def day_button(page, day_str: str):
-    return page.locator(f'td[data-day="{day_str}"] button, td[data-day="{day_str}"]').first
+    return page.locator(cell_sel(day_str) + " button").first
 
 
 async def ensure_day_visible(page, day_str: str) -> bool:
     for _ in range(PRICE_MONTHS_AHEAD + 2):
-        if await page.locator(f'td[data-day="{day_str}"]:not([data-outside="true"])').count():
+        if await page.locator(cell_sel(day_str)).count():
             return True
         nxt = page.locator('button[aria-label*="next" i], button[name="next-month"], .rdp-button_next').first
         if not await nxt.count():
@@ -190,7 +195,7 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
     targets = []
     for d, s in sorted(avail_map.items()):
         dd = date.fromisoformat(d)
-        if s != "Available" or dd < today or dd > horizon:
+        if s != "Available" or dd <= today or dd > horizon:
             continue
         # keep only months within window
         if (dd.year * 12 + dd.month) - (today.year * 12 + today.month) > PRICE_MONTHS_AHEAD:
@@ -214,8 +219,11 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
     n_cells = await page.locator("td[data-day]").count()
     dbg.append(f"  calendar cells found: {n_cells}")
     if targets:
-        sample = await page.locator(f'td[data-day="{targets[0][0]}"]').first.evaluate("e => e.outerHTML")
-        dbg.append(f"  first target cell HTML: {sample[:400]}")
+        try:
+            sample = await page.locator(f'td[data-day="{targets[0][0]}"]').first.evaluate("e => e.outerHTML", timeout=3000)
+            dbg.append(f"  first target cell HTML: {sample[:300]}")
+        except Exception:
+            dbg.append(f"  first target {targets[0][0]}: cell not in calendar")
         if room["name"] == ROOMS[0]["name"]:
             try:
                 await page.screenshot(path=str(SCRIPT_DIR / "price_debug_page.png"), full_page=True)
@@ -230,11 +238,12 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
         try:
             before = await page.inner_text("body")
             if not await ensure_day_visible(page, d):
-                fails += 1
-                dbg.append(f"  {d}: day cell not visible/navigable")
+                dbg.append(f"  {d}: day cell not visible/navigable (skipped)")
                 continue
             await (await day_button(page, d)).click(timeout=4000)
-            await ensure_day_visible(page, nxt)
+            if not await ensure_day_visible(page, nxt):
+                dbg.append(f"  {d}: checkout day {nxt} not selectable (skipped)")
+                continue
             await (await day_button(page, nxt)).click(timeout=4000)
             await page.wait_for_timeout(1200)
             after = await page.inner_text("body")
@@ -244,6 +253,12 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
                     await page.screenshot(path=str(SCRIPT_DIR / "price_debug_after_click.png"), full_page=True)
                 except Exception:
                     pass
+            d1, d2 = date.fromisoformat(d), date.fromisoformat(nxt)
+            label = f"{d1:%b} {d1.day}, {d1.year}"
+            if label not in after:
+                fails += 1
+                dbg.append(f"  {d}: sidebar did not switch to the selected dates (no '{label}')")
+                continue
             price = extract_nightly_price(before, after)
             base = ROOM_RATES.get(room["name"], 0)
             if price is None or (base and not (0.4 * base <= price <= 3 * base)):
