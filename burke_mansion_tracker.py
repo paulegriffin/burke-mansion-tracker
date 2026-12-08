@@ -176,14 +176,30 @@ async def day_button(page, day_str: str):
     return page.locator(cell_sel(day_str) + " button").first
 
 
+async def visible_range(page):
+    days = await page.locator('td[data-day]:not([data-hidden="true"]):not([data-outside="true"])').evaluate_all(
+        "els => els.map(e => e.getAttribute('data-day'))")
+    return (min(days), max(days)) if days else (None, None)
+
+
 async def ensure_day_visible(page, day_str: str) -> bool:
-    for _ in range(PRICE_MONTHS_AHEAD + 2):
+    """Page the calendar forward/back until the given day is shown."""
+    for _ in range(8):
         if await page.locator(cell_sel(day_str)).count():
             return True
-        nxt = page.locator('button[aria-label*="next" i], button[name="next-month"], .rdp-button_next').first
-        if not await nxt.count():
+        lo, hi = await visible_range(page)
+        if lo is None:
             return False
-        await nxt.click()
+        if day_str > hi:
+            btn = page.locator('button[aria-label*="next" i], button[name="next-month"], .rdp-button_next').first
+        else:
+            btn = page.locator('button[aria-label*="previous" i], button[name="previous-month"], .rdp-button_previous').first
+        if not await btn.count():
+            return False
+        try:
+            await btn.click(timeout=3000)
+        except Exception:
+            return False
         await page.wait_for_timeout(500)
     return False
 
@@ -217,7 +233,7 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
                 pass
         return []
     n_cells = await page.locator("td[data-day]").count()
-    dbg.append(f"  calendar cells found: {n_cells}")
+    dbg.append(f"  calendar cells found: {n_cells}; visible range: {await visible_range(page)}")
     if targets:
         try:
             sample = await page.locator(f'td[data-day="{targets[0][0]}"]').first.evaluate("e => e.outerHTML", timeout=3000)
