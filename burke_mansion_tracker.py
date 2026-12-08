@@ -193,11 +193,17 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
         targets.append((d, nxt))
 
     dbg.append(f"  targets: {len(targets)} available dates in window")
-    await page.goto(room["url"], wait_until="networkidle", timeout=60_000)
+    await fetch_page_html(page, room["url"])   # same loader the availability scrape uses
     try:
-        await page.wait_for_selector("[data-day]", timeout=10_000)
+        await page.wait_for_selector("td[data-day]", timeout=25_000)
     except Exception:
-        dbg.append("  calendar [data-day] not found on page")
+        body = re.sub(r"\s+", " ", await page.inner_text("body"))[:500]
+        dbg.append(f"  calendar td[data-day] not found. url={page.url} frames={len(page.frames)} text: {body}")
+        if room["name"] == ROOMS[0]["name"]:
+            try:
+                await page.screenshot(path=str(SCRIPT_DIR / "price_debug_page.png"), full_page=True)
+            except Exception:
+                pass
         return []
     n_cells = await page.locator("td[data-day]").count()
     dbg.append(f"  calendar cells found: {n_cells}")
@@ -255,10 +261,10 @@ async def scrape_all_prices(context, availability_by_room):
     if not PRICE_LOG.exists():
         with open(PRICE_LOG, "w", newline="", encoding="utf-8") as f:
             csv.writer(f).writerow(PRICE_HEADERS)
+    page = context.pages[0] if context.pages else await context.new_page()
     for room in ROOMS:
         name = room["name"]
         dbg.append(f"{name}:")
-        page = await context.new_page()
         try:
             rows = await scrape_prices_for_room(page, room, availability_by_room.get(name, {}), dbg)
             if rows:
@@ -269,8 +275,6 @@ async def scrape_all_prices(context, availability_by_room):
         except Exception as exc:
             dbg.append(f"  ROOM ERROR {exc}")
             print(f"  price error {name}: {exc}")
-        finally:
-            await page.close()
         await asyncio.sleep(random.uniform(DELAY_MIN, DELAY_MAX))
     PRICE_DEBUG.write_text("\n".join(dbg), encoding="utf-8")
 
