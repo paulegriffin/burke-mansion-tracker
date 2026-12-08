@@ -192,11 +192,23 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
         nxt = (dd + timedelta(days=1)).isoformat()
         targets.append((d, nxt))
 
+    dbg.append(f"  targets: {len(targets)} available dates in window")
     await page.goto(room["url"], wait_until="networkidle", timeout=60_000)
     try:
         await page.wait_for_selector("[data-day]", timeout=10_000)
     except Exception:
+        dbg.append("  calendar [data-day] not found on page")
         return []
+    n_cells = await page.locator("td[data-day]").count()
+    dbg.append(f"  calendar cells found: {n_cells}")
+    if targets:
+        sample = await page.locator(f'td[data-day="{targets[0][0]}"]').first.evaluate("e => e.outerHTML")
+        dbg.append(f"  first target cell HTML: {sample[:400]}")
+        if room["name"] == ROOMS[0]["name"]:
+            try:
+                await page.screenshot(path=str(SCRIPT_DIR / "price_debug_page.png"), full_page=True)
+            except Exception:
+                pass
 
     results, fails, start = [], 0, asyncio.get_event_loop().time()
     for d, nxt in targets:
@@ -207,12 +219,19 @@ async def scrape_prices_for_room(page, room, avail_map, dbg):
             before = await page.inner_text("body")
             if not await ensure_day_visible(page, d):
                 fails += 1
+                dbg.append(f"  {d}: day cell not visible/navigable")
                 continue
             await (await day_button(page, d)).click(timeout=4000)
             await ensure_day_visible(page, nxt)
             await (await day_button(page, nxt)).click(timeout=4000)
             await page.wait_for_timeout(1200)
             after = await page.inner_text("body")
+            if not results and room["name"] == ROOMS[0]["name"] and not any("after-click" in x for x in dbg):
+                dbg.append("  after-click text: " + re.sub(r"\s+", " ", after)[:900])
+                try:
+                    await page.screenshot(path=str(SCRIPT_DIR / "price_debug_after_click.png"), full_page=True)
+                except Exception:
+                    pass
             price = extract_nightly_price(before, after)
             base = ROOM_RATES.get(room["name"], 0)
             if price is None or (base and not (0.4 * base <= price <= 3 * base)):

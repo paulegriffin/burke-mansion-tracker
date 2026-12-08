@@ -25,6 +25,7 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add burke_mansion_occupancy_log.csv burke_mansion_prices.csv price_debug.txt
+          git add price_debug_*.png || true
           git diff --cached --quiet || git commit -m "Daily scrape $(date -u +%F)"
           git pull --rebase
           git push
