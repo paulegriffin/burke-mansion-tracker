@@ -31,9 +31,12 @@ jobs:
           git push
       - name: Health check (a failure here triggers a GitHub alert email)
         run: |
-          TODAY=$(date -u +%F)
-          AVAIL=$(grep -c "^$TODAY," burke_mansion_occupancy_log.csv || true)
-          PRICES=$(grep -c "^$TODAY," burke_mansion_prices.csv || true)
-          echo "Availability rows today: $AVAIL | Price rows today: $PRICES"
+          # Use the newest snapshot date in the file (the job can finish after midnight UTC)
+          SNAP=$(tail -n 1 burke_mansion_occupancy_log.csv | cut -d, -f1)
+          YESTERDAY=$(date -u -d "1 day ago" +%F)
+          AVAIL=$(grep -c "^$SNAP," burke_mansion_occupancy_log.csv || true)
+          PRICES=$(grep -c "^$SNAP," burke_mansion_prices.csv || true)
+          echo "Latest snapshot: $SNAP | Availability rows: $AVAIL | Price rows: $PRICES"
+          if [[ "$SNAP" < "$YESTERDAY" ]]; then echo "::error::No new availability snapshot (latest is $SNAP)"; exit 1; fi
           if [ "$AVAIL" -lt 100 ]; then echo "::error::Availability scrape produced too few rows ($AVAIL)"; exit 1; fi
           if [ "$PRICES" -lt 10 ]; then echo "::error::Price scrape produced too few rows ($PRICES) - see price_debug.txt"; exit 1; fi
