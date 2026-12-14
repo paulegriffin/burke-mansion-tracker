@@ -66,6 +66,25 @@ tbody td.cell{padding:2px;text-align:center;vertical-align:middle;}
 .dnew{background:var(--red);color:#fff;box-shadow:0 0 0 2px var(--gold);}
 .dpa{background:#EEEAE3;color:#B0A89E;}
 .dpb{background:#F5E8E7;color:#C09090;opacity:.7;}
+
+.up-table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:12px;background:var(--card,#fff);border:1px solid var(--border,#e5dfd3);border-radius:10px;overflow:hidden}
+.up-table th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:10px 12px;text-align:left;border-bottom:1px solid var(--border,#e5dfd3)}
+.up-table td{padding:12px;font-size:14px;border-bottom:1px solid var(--border,#e5dfd3)}
+.up-table .num{text-align:right}
+.up-row{cursor:pointer}.up-row:hover{background:rgba(0,0,0,.025)}
+.up-empty td{color:var(--muted);font-size:13px;cursor:default}
+.chev{text-align:center;color:var(--muted);font-size:18px;transition:transform .2s}
+.up-detail>td{background:rgba(0,0,0,.02);padding:16px 14px;overflow:hidden}
+.up-table th:first-child{width:30%}.up-table th:last-child{width:34px}
+.up-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.up-h{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.pr-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
+.tr-up{color:#2f7d4f}.tr-down{color:#b23a30}.tr-flat{color:var(--muted)}
+.nb-badge{font-size:10px;background:#f6e7a8;color:#6b5600;border-radius:8px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.wh-list{border:1px solid var(--border,#e5dfd3);border-radius:10px;overflow:hidden}
+.wh-item{display:flex;justify-content:space-between;padding:10px 14px;font-size:14px;border-bottom:1px solid var(--border,#e5dfd3)}
+.wh-item:last-child{border-bottom:none}
+@media(max-width:700px){.up-grid{grid-template-columns:1fr}.up-table th,.up-table td{padding:10px 6px;font-size:12px}}
 .month-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:500;margin-bottom:1rem;}
 .price-note{font-size:12px;color:var(--muted);margin:-.5rem 0 1rem;}
 .month-section{margin-bottom:2.5rem;}
@@ -240,7 +259,7 @@ function renderCurrent(rows,g,rooms,snapshots,latest,prev){
 
   const nb=new Set();
   if(prev)rooms.forEach(room=>dates.forEach(d=>{
-    if(d>=latest&&sf(room,d)==='Booked'&&getStatus(g,room,d,prev)!=='Booked')nb.add(room+'|'+d);
+    if(d>=latest&&sf(room,d)==='Booked'&&getStatus(g,room,d,prev)==='Available')nb.add(room+'|'+d);
   }));
   const bar=document.getElementById('snapshotBar');
   bar.style.display='flex';
@@ -280,39 +299,81 @@ function renderUpcoming(rows,g,rooms,latest,prev){
   const ld=parseDate(latest);
   const sf=(room,d)=>getStatus(g,room,d,latest);
   const known=new Set(rows.map(r=>r.date));
-  let summary='<div class="month-header">Next 6 months at a glance</div><div class="scroll-wrap" style="margin-bottom:2.5rem"><table style="min-width:640px"><thead><tr>'+
-    ['Month','Booked nights','Occupancy','Room revenue','Fees','Tax','Est. total'].map((h,i)=>`<th class="rc" style="position:static;${i?'text-align:right;':''}min-width:0">${h}</th>`).join('')+'</tr></thead><tbody>';
-  let sections='';
+  const occOf=(dates)=>{let bk=0,tot=0;rooms.forEach(r=>dates.forEach(d=>{const s=sf(r,d);if(s)tot++;if(s==='Booked')bk++;}));return tot?100*bk/tot:null;};
+  // occupancy of the current month is the baseline for the first trend arrow
+  let prevOcc=occOf(makeMonthDates(ld.getFullYear(),ld.getMonth()+1).filter(d=>known.has(d)));
+  let body='',n=0;
   for(let i=1;i<=6;i++){
     const dt=new Date(ld.getFullYear(),ld.getMonth()+i,1);
     const y=dt.getFullYear(),m=dt.getMonth()+1;
     const label=dt.toLocaleString('default',{month:'long',year:'numeric'});
     const dates=makeMonthDates(y,m).filter(d=>known.has(d));
-    const td='style="padding:8px 14px;text-align:right;font-size:13px"';
     if(!dates.length){
-      summary+=`<tr><td style="padding:8px 14px;font-size:13px;font-weight:500">${label}</td><td colspan="6" style="padding:8px 14px;font-size:13px;color:var(--muted)">Not open for booking yet, or not scraped yet</td></tr>`;
-      continue;
+      body+=`<tr class="up-row up-empty"><td>${label}</td><td colspan="5">Not scraped yet</td></tr>`;
+      prevOcc=null;continue;
     }
-    const nb=new Set();
-    if(prev)rooms.forEach(r=>dates.forEach(d=>{if(sf(r,d)==='Booked'&&getStatus(g,r,d,prev)!=='Booked')nb.add(r+'|'+d);}));
+    n++;
     const rev=calcRev(rooms,dates,sf,latest);
-    let bk=0,tot=0;
-    rooms.forEach(r=>dates.forEach(d=>{const s=sf(r,d);if(s)tot++;if(s==='Booked')bk++;}));
-    const occ=tot?pct(100*bk/tot):'—';
-    summary+=`<tr><td style="padding:8px 14px;font-size:13px;font-weight:500">${label}</td><td ${td}>${rev.nights}</td><td ${td}>${occ}</td><td ${td}>${fmt(rev.base)}</td><td ${td}>${fmt(rev.fees)}</td><td ${td}>${fmt(rev.tax)}</td><td ${td}><strong>${fmt(rev.total)}</strong></td></tr>`;
-    sections+=`<div class="month-section"><div class="month-header">${label}${nb.size?` <span style="font-size:13px;color:#8a6d00">· ${nb.size} new booking${nb.size>1?'s':''} since ${prev}</span>`:''}</div>
-      <div class="hist-stats">
-        <div class="hist-stat"><div class="sl">Booked nights</div><div class="sv">${rev.nights}</div></div>
-        <div class="hist-stat"><div class="sl">Occupancy</div><div class="sv">${occ}</div></div>
-        <div class="hist-stat"><div class="sl">Room revenue</div><div class="sv">${fmt(rev.base)}</div></div>
-        <div class="hist-stat"><div class="sl">Fees</div><div class="sv">${fmt(rev.fees)}</div></div>
-        <div class="hist-stat"><div class="sl">Tax</div><div class="sv">${fmt(rev.tax)}</div></div>
-        <div class="hist-stat"><div class="sl">Est. total</div><div class="sv">${fmt(rev.total)}</div></div>
-      </div>${priceNote(rev)}
-      <div class="scroll-wrap" style="margin-top:8px"><table>${buildCalTable(rooms,dates,latest,sf,nb)}</table></div></div>`;
+    const occ=occOf(dates);
+    let trend='<span class="tr-flat">—</span>';
+    if(occ!==null&&prevOcc!==null){
+      const diff=Math.round(occ-prevOcc);
+      trend=diff>0?`<span class="tr-up">▲ +${diff}%</span>`:diff<0?`<span class="tr-down">▼ ${diff}%</span>`:`<span class="tr-flat">0%</span>`;
+    }
+    prevOcc=occ;
+    const nb=new Set();
+    if(prev)rooms.forEach(r=>dates.forEach(d=>{if(sf(r,d)==='Booked'&&getStatus(g,r,d,prev)==='Available')nb.add(r+'|'+d);}));
+    const gross=rev.base+rev.fees;
+    const perRoom=rooms.map(r=>{
+      const c=dates.filter(d=>sf(r,d)==='Booked').length;
+      return `<div class="pr-row"><span>${r}</span><span><strong>${c}</strong> / ${dates.length}</span></div>`;}).join('');
+    body+=`<tr class="up-row" data-i="${n}" onclick="toggleUp(${n})">
+      <td>${label}${nb.size?` <span class="nb-badge">${nb.size} new</span>`:''}</td>
+      <td class="num">${rev.nights}</td><td class="num">${occ===null?'—':pct(occ)}</td>
+      <td class="num">${trend}</td><td class="num"><strong>${fmt(gross)}</strong></td>
+      <td class="chev" id="chev${n}">⌄</td></tr>
+      <tr class="up-detail" id="det${n}" style="display:none"><td colspan="6">
+        <div class="up-grid">
+          <div><div class="up-h">Revenue breakdown</div>
+            <div class="pr-row"><span>Room revenue</span><span>${fmt(rev.base)}</span></div>
+            <div class="pr-row"><span>Fees ($8/night)</span><span>${fmt(rev.fees)}</span></div>
+            <div class="pr-row"><span>Gross (rooms + fees)</span><span><strong>${fmt(gross)}</strong></span></div>
+            <div class="pr-row"><span>Tax (16%)</span><span>${fmt(rev.tax)}</span></div>
+            <div class="pr-row"><span>Total incl. tax</span><span>${fmt(rev.total)}</span></div>
+            ${priceNote(rev).replace('margin:8px 0 0','margin:6px 0 0')}</div>
+          <div><div class="up-h">Nights booked per room</div>${perRoom}</div>
+        </div>
+        <div class="scroll-wrap" style="margin-top:12px"><table>${buildCalTable(rooms,dates,latest,sf,nb)}</table></div>
+      </td></tr>`;
   }
-  summary+='</tbody></table></div>';
-  document.getElementById('upContent').innerHTML=summary+sections;
+  const table=`<div class="month-header">Next 6 months</div>
+    <table class="up-table"><thead><tr><th>Month</th><th class="num">Nights booked</th><th class="num">Occupancy</th><th class="num">vs prior month</th><th class="num">Gross revenue</th><th></th></tr></thead><tbody>${body}</tbody></table>
+    <div class="price-note">Gross revenue = room revenue + $8/night fees (before 16% tax). Trend compares occupancy with the previous month (first row vs. the current month). Click a month for details.</div>`;
+
+  // Whole-house: every room booked on the same night
+  const dayList=[...known].filter(d=>d>=latest).sort();
+  const full=dayList.filter(d=>rooms.length&&rooms.every(r=>sf(r,d)==='Booked'));
+  const ranges=[];
+  full.forEach(d=>{
+    const last=ranges[ranges.length-1];
+    const nextDay=last?new Date(parseDate(last.end).getTime()+864e5).toISOString().slice(0,10):null;
+    if(last&&nextDay===d)last.end=d;else ranges.push({start:d,end:d});
+  });
+  const nice=d=>parseDate(d).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  let wh='<div class="month-header" style="margin-top:2.5rem">Whole-house bookings</div>';
+  if(!ranges.length)wh+='<p class="price-note">No dates from today onward have every room booked.</p>';
+  else{
+    wh+='<div class="price-note" style="margin-bottom:10px">Dates when all '+rooms.length+' rooms are booked at once — likely a whole-house rental or event.</div><div class="wh-list">'+
+      ranges.map(r=>{const nights=Math.round((parseDate(r.end)-parseDate(r.start))/864e5)+1;
+        return `<div class="wh-item"><span>${r.start===r.end?nice(r.start):nice(r.start)+' → '+nice(r.end)}</span><span><strong>${nights}</strong> night${nights>1?'s':''}</span></div>`;}).join('')+'</div>';
+  }
+  document.getElementById('upContent').innerHTML=table+wh;
+}
+function toggleUp(i){
+  const d=document.getElementById('det'+i),c=document.getElementById('chev'+i);
+  const open=d.style.display==='none';
+  d.style.display=open?'table-row':'none';
+  c.style.transform=open?'rotate(180deg)':'none';
 }
 
 function renderHistory(rows,g,rooms,latest){
