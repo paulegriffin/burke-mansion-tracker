@@ -56,6 +56,7 @@ CSV_HEADERS = ["snapshot_date", "room", "date", "status"]
 PRICE_LOG      = SCRIPT_DIR / "burke_mansion_prices.csv"
 PRICE_DEBUG    = SCRIPT_DIR / "price_debug.txt"   # overwritten each run; helps verify parsing
 PRICE_HEADERS  = ["snapshot_date", "room", "date", "price"]
+AVAIL_MONTHS_AHEAD = 6          # availability: current month + this many months forward
 PRICE_MONTHS_AHEAD = 2          # current month + this many months forward
 PRICE_ROOM_TIME_LIMIT = 420     # seconds per room, safety cap
 MAX_CONSECUTIVE_FAILS = 4
@@ -76,6 +77,40 @@ def parse_calendar_html(raw_html: str) -> dict[str, str]:
         if day_str in seen: continue
         seen[day_str] = "Booked" if 'data-disabled="true"' in attrs_block else "Available"
     return seen
+
+
+async def collect_future_months(page, first_html: str) -> dict[str, str]:
+    """Page the booking calendar forward and merge every month shown."""
+    merged = dict(parse_calendar_html(first_html))
+    for _ in range(AVAIL_MONTHS_AHEAD):
+        btn = page.locator('button[aria-label*="next" i], button[name="next-month"], .rdp-button_next').first
+        try:
+            if not await btn.count():
+                break
+            await btn.click(timeout=3000)
+            await page.wait_for_timeout(500)
+        except Exception:
+            break
+        for d, st in parse_calendar_html(await page.content()).items():
+            merged.setdefault(d, st)
+    # Drop months beyond the window and months that look "not open yet"
+    # (every day disabled, 2+ months out) so they are not mistaken for bookings.
+    today = date.today()
+    base = today.year * 12 + today.month
+    by_month: dict[str, list[str]] = {}
+    for d in merged:
+        by_month.setdefault(d[:7], []).append(d)
+    out = {}
+    for ym, days in by_month.items():
+        y, m = int(ym[:4]), int(ym[5:7])
+        off = y * 12 + m - base
+        if off > AVAIL_MONTHS_AHEAD:
+            continue
+        if off >= 2 and all(merged[d] == "Booked" for d in days):
+            continue
+        for d in days:
+            out[d] = merged[d]
+    return out
 
 
 async def fetch_page_html(page, url: str) -> str:
@@ -345,7 +380,7 @@ async def main():
             print(f"[{i+1}/{len(ROOMS)}] {room_name}")
             try:
                 html_content = await fetch_page_html(page, room_url)
-                date_map = parse_calendar_html(html_content)
+                date_map = await collect_future_months(page, html_content)
                 date_map = correct_past_dates(room_name, date_map, prior_statuses, TODAY_STR)
                 availability_by_room[room_name] = date_map
                 if not date_map:

@@ -87,6 +87,7 @@ footer{padding:1.5rem 2.5rem;font-size:12px;color:var(--muted);border-top:1px so
 </header>
 <nav>
   <button class="nav-btn active" onclick="showTab('current',this)">This Month</button>
+  <button class="nav-btn" onclick="showTab('upcoming',this)">Upcoming</button>
   <button class="nav-btn" onclick="showTab('history',this)">Historical</button>
 </nav>
 <main>
@@ -109,6 +110,10 @@ footer{padding:1.5rem 2.5rem;font-size:12px;color:var(--muted);border-top:1px so
   </div>
 
   <!-- HISTORY TAB -->
+  <div class="tab-panel" id="tab-upcoming">
+    <div id="upContent"></div>
+  </div>
+
   <div class="tab-panel" id="tab-history">
     <div id="histContent"></div>
   </div>
@@ -270,6 +275,46 @@ function renderCurrent(rows,g,rooms,snapshots,latest,prev){
   document.getElementById('calTable').innerHTML=buildCalTable(rooms,dates,latest,sf,nb);
 }
 
+
+function renderUpcoming(rows,g,rooms,latest,prev){
+  const ld=parseDate(latest);
+  const sf=(room,d)=>getStatus(g,room,d,latest);
+  const known=new Set(rows.map(r=>r.date));
+  let summary='<div class="month-header">Next 6 months at a glance</div><div class="scroll-wrap" style="margin-bottom:2.5rem"><table style="min-width:640px"><thead><tr>'+
+    ['Month','Booked nights','Occupancy','Room revenue','Fees','Tax','Est. total'].map((h,i)=>`<th class="rc" style="position:static;${i?'text-align:right;':''}min-width:0">${h}</th>`).join('')+'</tr></thead><tbody>';
+  let sections='';
+  for(let i=1;i<=6;i++){
+    const dt=new Date(ld.getFullYear(),ld.getMonth()+i,1);
+    const y=dt.getFullYear(),m=dt.getMonth()+1;
+    const label=dt.toLocaleString('default',{month:'long',year:'numeric'});
+    const dates=makeMonthDates(y,m).filter(d=>known.has(d));
+    const td='style="padding:8px 14px;text-align:right;font-size:13px"';
+    if(!dates.length){
+      summary+=`<tr><td style="padding:8px 14px;font-size:13px;font-weight:500">${label}</td><td colspan="6" style="padding:8px 14px;font-size:13px;color:var(--muted)">Not open for booking yet, or not scraped yet</td></tr>`;
+      continue;
+    }
+    const nb=new Set();
+    if(prev)rooms.forEach(r=>dates.forEach(d=>{if(sf(r,d)==='Booked'&&getStatus(g,r,d,prev)!=='Booked')nb.add(r+'|'+d);}));
+    const rev=calcRev(rooms,dates,sf,latest);
+    let bk=0,tot=0;
+    rooms.forEach(r=>dates.forEach(d=>{const s=sf(r,d);if(s)tot++;if(s==='Booked')bk++;}));
+    const occ=tot?pct(100*bk/tot):'—';
+    summary+=`<tr><td style="padding:8px 14px;font-size:13px;font-weight:500">${label}</td><td ${td}>${rev.nights}</td><td ${td}>${occ}</td><td ${td}>${fmt(rev.base)}</td><td ${td}>${fmt(rev.fees)}</td><td ${td}>${fmt(rev.tax)}</td><td ${td}><strong>${fmt(rev.total)}</strong></td></tr>`;
+    sections+=`<div class="month-section"><div class="month-header">${label}${nb.size?` <span style="font-size:13px;color:#8a6d00">· ${nb.size} new booking${nb.size>1?'s':''} since ${prev}</span>`:''}</div>
+      <div class="hist-stats">
+        <div class="hist-stat"><div class="sl">Booked nights</div><div class="sv">${rev.nights}</div></div>
+        <div class="hist-stat"><div class="sl">Occupancy</div><div class="sv">${occ}</div></div>
+        <div class="hist-stat"><div class="sl">Room revenue</div><div class="sv">${fmt(rev.base)}</div></div>
+        <div class="hist-stat"><div class="sl">Fees</div><div class="sv">${fmt(rev.fees)}</div></div>
+        <div class="hist-stat"><div class="sl">Tax</div><div class="sv">${fmt(rev.tax)}</div></div>
+        <div class="hist-stat"><div class="sl">Est. total</div><div class="sv">${fmt(rev.total)}</div></div>
+      </div>${priceNote(rev)}
+      <div class="scroll-wrap" style="margin-top:8px"><table>${buildCalTable(rooms,dates,latest,sf,nb)}</table></div></div>`;
+  }
+  summary+='</tbody></table></div>';
+  document.getElementById('upContent').innerHTML=summary+sections;
+}
+
 function renderHistory(rows,g,rooms,latest){
   const allDates=[...new Set(rows.map(r=>r.date))].sort();
   const byMonth={};
@@ -317,6 +362,7 @@ Promise.all([fetchText(CSV_URL),fetchText(PRICE_URL).catch(()=>'')]).then(([text
   const prev=snapshots.length>=2?snapshots[snapshots.length-2]:null;
   const rooms=ROOM_ORDER.filter(r=>rows.some(x=>x.room===r));
   renderCurrent(rows,g,rooms,snapshots,latest,prev);
+  renderUpcoming(rows,g,rooms,latest,prev);
   renderHistory(rows,g,rooms,latest);
   const chip=document.getElementById('statusChip');
   const age=(Date.now()-parseDate(latest).getTime())/864e5;
