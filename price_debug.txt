@@ -4,23 +4,19 @@ The Heirloom Suite:
   calendar cells found: 112; visible range: ('2026-12-01', '2027-01-31')
   first target cell HTML: <td class="relative w-full h-full p-0 text-center [&amp;:first-child[data-selected=true]_button]:rounded-l-full [&amp;:last-child[data-selected=true]_button]:rounded-r-full group/day aspect-square select-none rdp-day rdp-selected rounded-l-full bg-primary/10 rdp-range_start" role="gridcell" aria-sel
   after-click text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-speed Wi-Fi Charging station for your devices Bottled water and made-to-order gourmet breakfast Premium bath products and plush, luxurious linens Flat-screen TV, blackout drapes, iron and ironing board A Keurig coffee station awaits just steps away in the upstairs study. And in the evening, you're i
-  2026-12-30: no usable price (got None)
+  2027-01-01: no usable price (got None)
     page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
-  saved 67 prices
+  2027-01-22: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
+  2027-01-24: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
+  2027-02-02: no usable price (got None)
+    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Heirloom Suite View all photos QUEEN / SLEEPS 22ND FLOORSHOWER ONLY Once the cherished sewing room of the Burke children, this elegant suite exudes charm and history. Featuring a graceful queen sleigh bed and large sun-filled windows, the room offers peaceful views of the stately Goddard-Scott-Huff-Johnston House. Guests enjoy a host of thoughtful amenities including: Complimentary high-
+  saved 64 prices
 The Veranda Suite:
   targets: 69 available dates in window
   calendar cells found: 105; visible range: ('2027-02-01', '2027-03-31')
   first target 2026-12-17: cell not in calendar
-  2026-12-24: no usable price (got None)
-    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
-  2026-12-27: no usable price (got None)
-    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
-  2026-12-29: no usable price (got None)
-    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
-  2026-12-31: no usable price (got None)
-    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
-  2027-01-14: no usable price (got None)
-    page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now The Veranda Suite View all photos KING / SLEEPS 22ND FLOORSHOWER OVER BATH Bathed in natural light from its large windows and original stained glass, the Mary Burke Suite is a bright and inviting corner retreat on the west side of the second floor. Anchored by a stately California king four-poster bed, this beautifully appointed room offers sweeping views of Downtown Macon and an atmosphere 
   2027-01-31: error Locator.click: Timeout 4000ms exceeded.
 Call log:
   - waiting for locator("td[data-day=\"2027-02-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
@@ -94,14 +90,14 @@ Call log:
       - waiting 500ms
 
   stopped early at 2027-02-04 (fails=4)
-  saved 35 prices
+  saved 40 prices
 Sweet Georgia Suite:
   targets: 71 available dates in window
   calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-17: cell not in calendar
-  2026-12-25: no usable price (got None)
+  2027-01-09: no usable price (got None)
     page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
-  2026-12-27: no usable price (got None)
+  2027-01-20: no usable price (got None)
     page text: Skip to main content Macon, GA 478-238-1731 Sign In Accommodations Amenities About About Us Breakfast FAQs Photo Gallery Policies Gift Certificates Packages Attractions Events Contact & Directions Book Now Sweet Georgia Suite View all photos KING / SLEEPS 22ND FLOORSHOWER ONLY Inspired by the celebrated architect Neel Reid-whose vision helped shape Burke Mansion's elegant dining room, library, and porte cochère-this namesake suite offers spacious comfort and historic charm. Located on the second floor, the suite features a grand king iron bed, large sunlit windows with views of downtown Macon,
   saved 69 prices
 The Front Porch Room:
@@ -126,11 +122,9 @@ Call log:
     - retrying click action
       - waiting 500ms
 
-  2026-12-19: no usable price (got None)
-  2026-12-23: no usable price (got None)
-  2026-12-29: no usable price (got None)
-  2026-12-30: no usable price (got None)
-  2027-01-08: no usable price (got None)
+  2027-01-07: no usable price (got None)
+  2027-01-14: no usable price (got None)
+  2027-01-16: no usable price (got None)
   2027-01-31: error Locator.click: Timeout 4000ms exceeded.
 Call log:
   - waiting for locator("td[data-day=\"2027-02-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
@@ -204,24 +198,20 @@ Call log:
       - waiting 500ms
 
   stopped early at 2027-02-04 (fails=4)
-  saved 36 prices
+  saved 38 prices
 Cherry Blossom Carriage House:
   targets: 65 available dates in window
   calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-17: cell not in calendar
-  2026-12-22: no usable price (got None)
-  2027-01-01: no usable price (got None)
-  2027-01-06: no usable price (got None)
-  2027-01-15: no usable price (got None)
-  2027-01-20: no usable price (got None)
+  2026-12-17: no usable price (got None)
   2027-02-06: no usable price (got None)
-  saved 59 prices
+  saved 63 prices
 Capricorn Suite:
   targets: 71 available dates in window
   calendar cells found: 105; visible range: ('2027-02-01', '2027-03-31')
   first target 2026-12-17: cell not in calendar
-  2026-12-25: no usable price (got None)
-  2027-01-12: no usable price (got None)
+  2027-01-18: no usable price (got None)
+  2027-01-21: no usable price (got None)
   2027-01-31: error Locator.click: Timeout 4000ms exceeded.
 Call log:
   - waiting for locator("td[data-day=\"2027-02-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
@@ -300,14 +290,13 @@ The Camellia Room:
   targets: 72 available dates in window
   calendar cells found: 119; visible range: ('2027-01-01', '2027-02-28')
   first target 2026-12-17: cell not in calendar
-  2027-01-05: no usable price (got None)
-  saved 71 prices
+  2026-12-31: no usable price (got None)
+  2027-01-14: no usable price (got None)
+  saved 70 prices
 The Magnolia Manor Suite:
   targets: 71 available dates in window
   calendar cells found: 105; visible range: ('2027-02-01', '2027-03-31')
   first target 2026-12-17: cell not in calendar
-  2026-12-25: no usable price (got None)
-  2027-01-06: no usable price (got None)
   2027-01-31: error Locator.click: Timeout 4000ms exceeded.
 Call log:
   - waiting for locator("td[data-day=\"2027-02-01\"]:not([data-hidden=\"true\"]):not([data-outside=\"true\"]) button").first
@@ -381,4 +370,4 @@ Call log:
       - waiting 500ms
 
   stopped early at 2027-02-04 (fails=4)
-  saved 40 prices
+  saved 42 prices
